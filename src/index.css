@@ -1,0 +1,1111 @@
+@import url('https://fonts.googleapis.com/css2?family=Radio+Canada:wght@300;400;500;700&display=swap');
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #333333;
+  background: #F9FBFD;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Main three-panel layout */
+.app-layout {
+  display: grid;
+  grid-template-columns: 309px minmax(0, 1fr) 374px;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.tools-panel {
+  width: 262px;
+  height: 788px;
+  margin: 118px 0 0 47px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  background: #F9FBFD;
+  border: none;
+  overflow-y: auto;
+  z-index: 5;
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.panel-heading h2 {
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.tool-section {
+  margin-bottom: 20px;
+}
+
+.tool-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.tool-button,
+.upload-button,
+.preview-button,
+.add-page-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 39px;
+  padding: 8px 12px;
+  margin-bottom: 5px;
+  background: #ffffff;
+  border: 1px solid #c8cbd0;
+  border-radius: 6px;
+  color: #444444;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tool-button {
+  justify-content: flex-start;
+  font-size: 13px;
+}
+
+.control-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.control-row select {
+  width: 50%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #c8cbd0;
+  border-radius: 5px;
+  background: white;
+  color: #444;
+}
+
+.format-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 1px solid #c8cbd0;
+  border-radius: 5px;
+  background: white;
+}
+
+.format-control button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.format-control span {
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.text-format {
+  flex: 1.4;
+}
+
+.color-control,
+.opacity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 7px;
+  border: 1px solid #c8cbd0;
+  border-radius: 5px;
+  background: white;
+  font-size: 12px;
+}
+
+.color-swatch {
+  width: 14px;
+  height: 14px;
+  background: #888888;
+  border-radius: 2px;
+}
+
+.upload-button {
+  flex-direction: column;
+  min-height: 98px;
+  font-size: 16px;
+}
+
+.upload-icon {
+  font-size: 30px;
+}
+
+.media-button {
+  justify-content: center;
+  font-size: 15px;
+}
+
+.object-button {
+  min-height: 98px;
+}
+
+.mobile-close,
+.mobile-toolbar {
+  display: none;
+}
+
+/* Center workspace */
+.workspace {
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #EEEEEE;
+  display: flex;
+  justify-content: center;
+}
+.document-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 86px 20px 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.document-page {
+  position: relative;
+  flex: 0 0 auto;
+  width: 710px;
+  height: 860px;
+  min-height: 860px;
+  padding: 19px 60px 38px;
+  background: #FFFFFF;
+}
+
+.document-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.document-location {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #f20b62;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.editor-area {
+  width: 589px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.editor-area .ProseMirror {
+  min-height: 745px;
+  outline: none;
+  color: #000000;
+  font-family: "Radio Canada", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+
+/* Page 1 title */
+.editor-area .ProseMirror p:first-child {
+  width: 589px;
+  margin: 0 0 26px;
+  color: #000000;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Page 1 subtitle */
+.editor-area .ProseMirror p:nth-child(2) {
+  width: 589px;
+  margin: 0 0 59px;
+  color: #000000;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+/* Page 1 body content */
+.editor-area .ProseMirror p:nth-child(n+3) {
+  width: 589px;
+  margin: 0 0 16px;
+  color: #000000;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 24px;
+  text-align: justify;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #EEEEEE;
+  border-radius: 6px;
+  color: #696969;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 12px;
+}
+
+.add-page-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 158px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  border-radius: 6px;
+  color: #000000;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 12px;
+}
+
+/* Right preview panel */
+/* Right preview panel */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 27px;
+  width: 374px;
+  height: 100vh;
+  min-height: 0;
+  padding: 75px 23px 20px 20px;
+  background: #fff;
+  border-left: 1px solid #eee;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.preview-button {
+  flex: 0 0 auto;
+  width: 331px;
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #D0D0D0;
+  border-radius: 6px;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 13px;
+}
+
+/* Preview thumbnail improvements */
+.page-thumbnail {
+  position: relative;
+  width: 331px;
+  height: 421px;
+  min-height: 421px;
+  flex-shrink: 0;
+  padding: 20px 18px;
+  background: #FFFFFF;
+  border: 1px solid #EEEEEE;
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: "Radio Canada", sans-serif;
+}
+
+.page-thumbnail h4 {
+  margin: 25px 0 8px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.page-thumbnail p {
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+}
+
+.thumbnail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbnail-lines {
+  width: 100%;
+  height: 4px;
+  margin: 8px 0;
+  background: #EEEEEE;
+  border-radius: 4px;
+}
+
+.thumbnail-lines.short {
+  width: 65%;
+}
+.thumbnail-location {
+  display: block;
+  text-align: right;
+  color: #e91e63;
+  font-size: 7px;
+}
+
+.page-thumbnail h4 {
+  margin-top: 30px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.page-thumbnail p {
+  font-size: 8px;
+}
+
+.thumbnail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+  margin: 15px 0;
+  color: #888;
+  background: #f7f7f7;
+}
+
+.thumbnail-lines {
+  height: 5px;
+  margin: 9px 0;
+  background: #eeeeee;
+  border-radius: 5px;
+}
+
+.thumbnail-lines.short {
+  width: 65%;
+}
+
+/* Preview mode */
+/* Preview mode */
+.preview-mode {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: #FFFFFF;
+}
+
+.preview-mode .workspace {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: #FFFFFF;
+}
+
+.preview-mode .document-scroll {
+  width: 100%;
+  height: 100vh;
+  padding: 82px 20px 40px;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.preview-mode .document-page {
+  flex: 0 0 auto;
+  width: 710px;
+  height: 860px;
+  min-height: 860px;
+  border: 1px solid #C2C2C2;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.preview-exit {
+  position: fixed;
+  top: 82px;
+  right: 93px;
+  z-index: 10;
+}
+
+.preview-exit button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 158px;
+  height: 34px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #D0D0D0;
+  border-radius: 6px;
+  color: #404040;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .app-layout {
+    grid-template-columns: 262px minmax(0, 1fr);
+  }
+
+  .tools-panel {
+    width: 262px;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .preview-panel {
+    display: none;
+  }
+
+  .document-scroll {
+    padding: 30px 15px;
+  }
+
+  .document-page {
+    width: 710px;
+  }
+}
+/* Mobile */
+@media (max-width: 760px) {
+  .app-layout {
+    display: block;
+    width: 100%;
+  }
+
+  .tools-panel,
+  .preview-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: min(85%, 320px);
+    height: 100vh;
+    margin: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    z-index: 20;
+    overflow-y: auto;
+  }
+
+  .tools-panel {
+    left: 0;
+  }
+
+  .preview-panel {
+    right: 0;
+  }
+
+  .tools-panel.mobile-open,
+  .preview-panel.mobile-open {
+    display: flex;
+  }
+
+  .workspace {
+    width: 100%;
+    height: 100vh;
+  }
+
+  .document-scroll {
+    align-items: flex-start;
+    padding: 20px 10px;
+  }
+
+  .document-page {
+    width: 710px;
+    transform-origin: top left;
+  }
+
+  .mobile-toolbar {
+    display: flex;
+  }
+
+  .preview-mode .document-scroll {
+    padding: 75px 10px 20px;
+  }
+
+  .preview-exit {
+    top: 15px;
+    right: 15px;
+  }
+}
+/* Page 2 and Page 3 */
+.document-page-two,
+.document-page-three {
+  height: 904px;
+  min-height: 904px;
+  padding: 0;
+}
+
+.page-two-content {
+  width: 639px;
+  margin: auto;
+  min-height: 829px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 37px 38px;
+}
+
+.page-two-image {
+  width: 449px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EEEEEE;
+  border-radius: 10px;
+}
+
+.page-two-text {
+  width: 300px;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 12px;
+  line-height: 21px;
+  font-weight: 300;
+  text-align: justify;
+}
+
+.page-two-text h3,
+.page-three-left h3 {
+  color: #FF383C;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.page-three-content {
+  width: 613px;
+  min-height: 825px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 0 53px;
+}
+
+.page-three-left {
+  width: 300px;
+  height: 544px;
+  font: 300 12px/21px "Radio Canada", sans-serif;
+  text-align: justify;
+}
+
+.page-three-right {
+  width: 260px;
+  height: 435px;
+  font: 400 12px/21px "Radio Canada", sans-serif;
+  text-align: justify;
+}
+
+.page-three-right h2 {
+  color: #FF383C;
+  font-size: 20px;
+}
+
+.page-three-image {
+  width: 260px;
+  height: 289px;
+  background: #EEEEEE;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-three-bottom-image {
+  width: 485px;
+  height: 281px;
+  margin-top: 20px;
+  background: #EEEEEE;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* ===== SCREEN AND SCROLL FIX ===== */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 309px minmax(0, 1fr) 374px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Tools panel independent scroll */
+.tools-panel {
+  height: calc(100dvh - 138px);
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #696969 #eeeeee;
+  padding-bottom: 20px;
+}
+
+/* Center document independent scroll */
+.workspace {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.document-scroll {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Preview independent scroll */
+.preview-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Prevent thumbnail shrinking */
+.page-thumbnail {
+  flex: 0 0 421px;
+}
+
+/* Scrollbar appearance */
+.tools-panel::-webkit-scrollbar,
+.document-scroll::-webkit-scrollbar,
+.preview-panel::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tools-panel::-webkit-scrollbar-thumb,
+.document-scroll::-webkit-scrollbar-thumb,
+.preview-panel::-webkit-scrollbar-thumb {
+  background: #696969;
+  border-radius: 8px;
+}
+
+.tools-panel::-webkit-scrollbar-track,
+.document-scroll::-webkit-scrollbar-track,
+.preview-panel::-webkit-scrollbar-track {
+  background: #eeeeee;
+}
+
+/* Laptop */
+@media (max-width: 1200px) and (min-width: 761px) {
+  .app-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .tools-panel {
+    width: 220px;
+    height: calc(100dvh - 40px);
+    margin: 20px 0 20px 20px;
+  }
+
+  .preview-panel {
+    display: none;
+  }
+
+  .document-scroll {
+    padding: 30px 15px;
+  }
+}
+
+/* Mobile and tablet */
+@media (max-width: 760px) {
+  .app-layout {
+    display: block;
+    height: 100dvh;
+  }
+
+  .workspace {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .document-scroll {
+    padding: 65px 10px 20px;
+    align-items: flex-start;
+  }
+
+  .document-page {
+    width: 710px;
+    min-width: 710px;
+    flex-shrink: 0;
+  }
+
+  .tools-panel,
+  .preview-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: min(85vw, 320px);
+    height: 100dvh;
+    margin: 0;
+    padding: 22px;
+    background: #fff;
+    z-index: 30;
+    overflow-y: auto;
+  }
+
+  .tools-panel {
+    left: 0;
+    display: none;
+  }
+
+  .preview-panel {
+    right: 0;
+    display: none;
+  }
+
+  .tools-panel.mobile-open,
+  .preview-panel.mobile-open {
+    display: flex;
+  }
+
+  .mobile-toolbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 15;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    background: #fff;
+  }
+
+  .mobile-close {
+    display: block;
+  }
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 309px minmax(0, 1fr) 374px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Tools scrolling */
+.tools-panel {
+  min-height: 0;
+  height: calc(100dvh - 138px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Main workspace */
+.workspace {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.document-scroll {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Right preview panel */
+.preview-panel {
+  grid-column: 3;
+  position: relative;
+  width: 374px;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.page-thumbnail {
+  flex: 0 0 421px;
+}
+
+/* =====================================
+   FULL SCREEN PREVIEW MODE
+===================================== */
+
+.app-layout.preview-mode {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.preview-mode .workspace {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  background: #fff;
+}
+
+.preview-mode .document-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 82px 20px 40px;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.preview-mode .document-page {
+  position: relative;
+  flex: 0 0 auto;
+  width: 710px;
+  min-width: 710px;
+  height: 860px;
+  min-height: 860px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #C2C2C2;
+  border-radius: 12px;
+}
+
+/* Page 2 and 3 retain their own height */
+.preview-mode .document-page-two,
+.preview-mode .document-page-three {
+  height: 904px;
+  min-height: 904px;
+}
+
+.preview-exit {
+  position: fixed;
+  top: 82px;
+  right: 93px;
+  z-index: 100;
+}
+
+.preview-exit button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 158px;
+  height: 34px;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1px solid #D0D0D0;
+  border-radius: 6px;
+  color: #404040;
+  font-family: "Radio Canada", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* =====================================
+   LAPTOP
+===================================== */
+
+@media (max-width: 1200px) and (min-width: 761px) {
+  .app-layout:not(.preview-mode) {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .tools-panel {
+    width: 220px;
+    height: calc(100dvh - 40px);
+    margin: 20px 0 20px 20px;
+    padding: 20px;
+  }
+
+  .preview-panel {
+    display: none;
+  }
+
+  .document-scroll {
+    padding: 30px 15px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 760px) {
+  .app-layout:not(.preview-mode) {
+    display: block;
+  }
+
+  .workspace {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .document-scroll {
+    align-items: flex-start;
+    padding: 65px 10px 20px;
+  }
+
+  .document-page {
+    width: 710px;
+    min-width: 710px;
+    flex-shrink: 0;
+  }
+
+  .tools-panel,
+  .preview-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: min(85vw, 320px);
+    height: 100dvh;
+    margin: 0;
+    padding: 22px;
+    background: #fff;
+    z-index: 30;
+    overflow-y: auto;
+  }
+
+  .tools-panel {
+    left: 0;
+    display: none;
+  }
+
+  .preview-panel {
+    right: 0;
+    display: none;
+  }
+
+  .tools-panel.mobile-open,
+  .preview-panel.mobile-open {
+    display: flex;
+  }
+
+  .mobile-toolbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 15;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    background: #fff;
+  }
+
+  .mobile-close {
+    display: block;
+  }
+
+  .app-layout.preview-mode .document-scroll {
+    align-items: flex-start;
+    padding: 65px 10px 20px;
+  }
+
+  .preview-mode .document-page {
+    margin: 0;
+  }
+
+  .preview-exit {
+    top: 10px;
+    right: 10px;
+  }
+}
