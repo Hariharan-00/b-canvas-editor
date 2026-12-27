@@ -1109,3 +1109,194 @@ body,
     right: 10px;
   }
 }
+
+
+/* Enhancements for layout toggle, Creator Color Picker, 3D modal, and live thumbnails */
+.tool-button.active-layout {
+  border-color: #111827;
+  background: #f3f4f6;
+}
+
+.document-page.two-columns .b-canvas-page {
+  column-count: 2;
+  column-gap: 24px;
+}
+
+.b-canvas-page {
+  min-height: 820px;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.b-canvas-page:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.creator-color-popover {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 60;
+  width: 236px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ccp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ccp-header button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.ccp-tabs {
+  display: inline-flex;
+  background: #f3f4f6;
+  padding: 2px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.ccp-tabs button {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ccp-tabs button.active {
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.ccp-wheel-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.ccp-wheel-wrap canvas {
+  border-radius: 50%;
+  cursor: crosshair;
+}
+
+.ccp-rgb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.ccp-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.ccp-rgb input {
+  width: 34px;
+  height: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.ccp-opacity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.ccp-opacity input {
+  flex: 1;
+}
+
+.ccp-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.ccp-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.thumbnail-live-html {
+  font-size: 9px;
+  line-height: 1.35;
+  color: #374151;
+  max-height: 160px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 340px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-box h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.modal-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.modal-box input,
+.modal-box select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

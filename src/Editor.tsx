@@ -1,24 +1,100 @@
 import { useEffect, useRef, useState } from "react";
-import { createEditor, insertImage, insertVideo, insertModel3D, setAlignment, setColor, toggleBold, toggleItalic, toggleUnderline, toggleStrike, } from "b-canvas";
+import {
+  A4_PAGE_HEIGHT,
+  bCanvasSchema,
+  createEditor,
+  createPage,
+  derivePageStates,
+  insertImage,
+  insertModel3D,
+  insertVideo,
+  setAlignment,
+  setColor,
+  setFontFamily,
+  setFontSize,
+  setHeadingLevel,
+  setMediaAlignment,
+  toggleBold,
+  toggleItalic,
+  toggleStrike,
+  toggleUnderline,
+  type Model3DShape,
+  type PageState,
+  type TextAlignment,
+} from "b-canvas";
+import { ColorPicker } from "./ColorPicker";
+
+function createInitialDoc() {
+  const s = bCanvasSchema;
+  return s.node("doc", null, [
+    s.node("page", null, [
+      s.node("paragraph", { level: 1, align: "left" }, [
+        s.text("Thanjavur Periya Kovil, The Great Living Chola Temple"),
+      ]),
+      s.node("paragraph", { level: 2, align: "left" }, [
+        s.text("Introduction and Historical Background"),
+      ]),
+      s.node("paragraph", { level: 0, align: "left" }, [
+        s.text(
+          "Thanjavur Periya Kovil, also known as Brihadeeswarar Temple, stands as one of the grandest architectural marvels in India. Located in Thanjavur, Tamil Nadu, this magnificent ",
+        ),
+        s.text("temple was built by Raja Raja Chola I", [
+          s.marks.textColor.create({ color: "#b91c1c" }),
+        ]),
+        s.text(
+          " in 1010 CE during the height of the Chola Empire's power and glory. It is dedicated to Lord Shiva, worshipped here as Brihadeeswarar or Peruvudaiyar, meaning \"the Great Lord.\"",
+        ),
+      ]),
+      s.node("paragraph", { level: 0, align: "left" }, [
+        s.text(
+          "The temple is a UNESCO World Heritage Site, part of the \"Great Living Chola Temples.\" Even after more than a thousand years, it continues to inspire architects, historians, and devotees from around the world.",
+        ),
+      ]),
+    ]),
+  ]);
+}
 
 function Editor() {
   const editorElement = useRef<HTMLDivElement>(null);
   const editorInstance = useRef<ReturnType<typeof createEditor> | null>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
 
   const [isPreview, setIsPreview] = useState(false);
   const [showTools, setShowTools] = useState(false);
   const [showPages, setShowPages] = useState(false);
+  const [columns, setColumns] = useState<1 | 2>(1);
+  const [fontSize, setFontSizeState] = useState(23);
+  const [textColor, setTextColor] = useState("#E66666");
+  const [showColorPicker, setShowColorPicker] = useState(false);
+  const [pages, setPages] = useState<PageState[]>([]);
+  const [show3dModal, setShow3dModal] = useState(false);
+  const [modelName, setModelName] = useState("Temple Pillar 3D");
+  const [modelShape, setModelShape] = useState<Model3DShape>("cube");
+  const [modelColor, setModelColor] = useState("#4f46e5");
 
   useEffect(() => {
     if (!editorElement.current) return;
 
     const editor = createEditor({
       element: editorElement.current,
-      initialText:
-        "Thanjavur Periya Kovil, The Great Living Chola Temple\n\nIntroduction and Historical Background\n\nThanjavur Periya Kovil, also known as Brihadeeswarar Temple, stands as one of the grandest architectural marvels in India. Located in Thanjavur, Tamil Nadu, this magnificent temple was built by Raja Raja Chola I in 1010 CE during the height of the Chola Empire's power and glory.\n\nThe temple is a UNESCO World Heritage Site, part of the Great Living Chola Temples. Even after more than a thousand years, it continues to inspire architects, historians, and devotees from around the world.",
+      doc: createInitialDoc(),
+      maxHeight: A4_PAGE_HEIGHT,
+      onStateChange: (nextState) => {
+        setPages(
+          derivePageStates(nextState.doc, bCanvasSchema, {
+            maxHeight: A4_PAGE_HEIGHT,
+          }),
+        );
+      },
     });
 
     editorInstance.current = editor;
+    setPages(
+      derivePageStates(editor.getDoc(), bCanvasSchema, {
+        maxHeight: A4_PAGE_HEIGHT,
+      }),
+    );
 
     return () => {
       editorInstance.current = null;
@@ -26,79 +102,87 @@ function Editor() {
     };
   }, []);
 
-  const handleInsertImage = () => {
-    const imageUrl = prompt("Enter image URL:");
-    if (!imageUrl) return;
+  useEffect(() => {
+    editorInstance.current?.view.setProps({ editable: () => !isPreview });
+  }, [isPreview]);
 
-    editorInstance.current?.exec(
-      insertImage({
-        src: imageUrl,
-        alt: "Inserted image",
-        width: 300,
-        height: 200,
-      }),
-    );
+  const handleImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        editorInstance.current?.exec(
+          insertImage({
+            src: reader.result,
+            alt: file.name,
+            width: 420,
+            height: 260,
+          }),
+        );
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
+
+  const handleVideoFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      editorInstance.current?.exec(
+        insertVideo({ src: url, width: 460, height: 260 }),
+      );
+      e.target.value = "";
+      return;
+    }
   };
 
   const handleInsertVideo = () => {
-    const videoUrl = prompt("Enter video URL:");
-    if (!videoUrl) return;
-
-    editorInstance.current?.exec(
-      insertVideo({
-        src: videoUrl,
-        width: 500,
-        height: 300,
-      }),
-    );
+    videoInputRef.current?.click();
   };
 
   const handleInsert3D = () => {
-    const modelUrl = prompt("Enter 3D viewer embed URL:");
-    if (!modelUrl) return;
-
     editorInstance.current?.exec(
       insertModel3D({
-        src: modelUrl,
-        alt: "Demo 3D model",
-        width: 500,
-        height: 350,
+        name: modelName || "3D Object",
+        shape: modelShape,
+        color: modelColor,
+        width: 420,
+        height: 260,
       }),
     );
+    setShow3dModal(false);
   };
 
-  const handleAlignment = (
-    alignment: "left" | "center" | "right",
-  ) => {
-    const command = setAlignment(alignment);
-    editorInstance.current?.exec(command);
+  const handleAlignment = (alignment: TextAlignment) => {
+    editorInstance.current?.exec(setAlignment(alignment));
   };
 
-  const handleTextColor = () => {
-    const color = prompt("Enter text color (example: #E66666):");
-
-    if (!color) return;
-
-    const command = setColor(color);
-    editorInstance.current?.exec(command);
+  const handleMediaAlign = (alignment: "left" | "center" | "right") => {
+    editorInstance.current?.exec(setMediaAlignment(alignment));
+    editorInstance.current?.exec(setAlignment(alignment));
   };
 
-  const handleBold = () => {
-    editorInstance.current?.exec(toggleBold());
+  const handleColorSelect = (hex: string) => {
+    setTextColor(hex);
+    editorInstance.current?.exec(setColor(hex));
   };
 
-  const handleItalic = () => {
-    editorInstance.current?.exec(toggleItalic());
+  const handleFontSizeStep = (delta: number) => {
+    const next = Math.max(8, Math.min(96, fontSize + delta));
+    setFontSizeState(next);
+    editorInstance.current?.exec(setFontSize(next));
   };
 
-  const handleUnderline = () => {
-    editorInstance.current?.exec(toggleUnderline());
+  const handleAddPage = () => {
+    const editor = editorInstance.current;
+    if (!editor) return;
+    const state = editor.getState();
+    const newPage = createPage(bCanvasSchema, undefined, { manualBreak: true });
+    editor.view.dispatch(state.tr.insert(state.doc.content.size, newPage));
+    editor.view.focus();
   };
-
-  const handleStrike = () => {
-    editorInstance.current?.exec(toggleStrike());
-  };
-
 
   return (
     <div className={`app-layout ${isPreview ? "preview-mode" : ""}`}>
@@ -117,10 +201,18 @@ function Editor() {
 
           <section className="tool-section">
             <h3>Page Layout</h3>
-            <button className="tool-button" type="button">
+            <button
+              className={`tool-button ${columns === 1 ? "active-layout" : ""}`}
+              type="button"
+              onClick={() => setColumns(1)}
+            >
               ▯ <span>One column</span>
             </button>
-            <button className="tool-button" type="button">
+            <button
+              className={`tool-button ${columns === 2 ? "active-layout" : ""}`}
+              type="button"
+              onClick={() => setColumns(2)}
+            >
               ▥ <span>Two Columns</span>
             </button>
           </section>
@@ -129,24 +221,44 @@ function Editor() {
             <h3>Text tool</h3>
 
             <div className="control-row">
-              <select aria-label="Text style" defaultValue="Heading">
-                <option>Heading</option>
-                <option>Paragraph</option>
-                <option>Subheading</option>
+              <select
+                aria-label="Text style"
+                defaultValue="1"
+                onChange={(e) =>
+                  editorInstance.current?.exec(
+                    setHeadingLevel(Number(e.target.value) as 0 | 1 | 2 | 3),
+                  )
+                }
+              >
+                <option value="0">Paragraph</option>
+                <option value="1">Heading 1</option>
+                <option value="2">Heading 2</option>
+                <option value="3">Heading 3</option>
               </select>
 
-              <select aria-label="Font family" defaultValue="DM Sans">
-                <option>DM Sans</option>
-                <option>Arial</option>
-                <option>Georgia</option>
+              <select
+                aria-label="Font family"
+                defaultValue="DM Sans"
+                onChange={(e) =>
+                  editorInstance.current?.exec(setFontFamily(e.target.value))
+                }
+              >
+                <option value="DM Sans">DM Sans</option>
+                <option value="Inter">Inter</option>
+                <option value="Irish Grover">Irish Grover</option>
+                <option value="Island Moments">Island Moments</option>
               </select>
             </div>
 
             <div className="control-row">
               <div className="format-control">
-                <button type="button">−</button>
-                <span>23</span>
-                <button type="button">+</button>
+                <button type="button" onClick={() => handleFontSizeStep(-1)}>
+                  −
+                </button>
+                <span>{fontSize}</span>
+                <button type="button" onClick={() => handleFontSizeStep(1)}>
+                  +
+                </button>
               </div>
 
               <div className="format-control">
@@ -155,60 +267,87 @@ function Editor() {
                   title="Align Left"
                   onClick={() => handleAlignment("left")}
                 >
-                  ☰
+                  ≡
                 </button>
-
                 <button
                   type="button"
                   title="Align Center"
                   onClick={() => handleAlignment("center")}
                 >
-                  ☷
+                  ≣
                 </button>
-
                 <button
                   type="button"
                   title="Align Right"
                   onClick={() => handleAlignment("right")}
                 >
-                  ☰
+                  ⫸
+                </button>
+                <button
+                  type="button"
+                  title="Justify"
+                  onClick={() => handleAlignment("justify")}
+                >
+                  ▤
                 </button>
               </div>
             </div>
 
-            <div className="control-row">
-
+            <div className="control-row" style={{ position: "relative" }}>
               <div className="format-control text-format">
-                <button type="button" onClick={handleBold} title="Bold">
+                <button
+                  type="button"
+                  onClick={() => editorInstance.current?.exec(toggleBold)}
+                  title="Bold"
+                >
                   <b>B</b>
                 </button>
-
-                <button type="button" onClick={handleItalic} title="Italic">
-                  <i>i</i>
+                <button
+                  type="button"
+                  onClick={() => editorInstance.current?.exec(toggleItalic)}
+                  title="Italic"
+                >
+                  <i>I</i>
                 </button>
-
-                <button type="button" onClick={handleUnderline} title="Underline">
+                <button
+                  type="button"
+                  onClick={() => editorInstance.current?.exec(toggleUnderline)}
+                  title="Underline"
+                >
                   <u>U</u>
                 </button>
-
-                <button type="button" onClick={handleStrike} title="Strikethrough">
+                <button
+                  type="button"
+                  onClick={() => editorInstance.current?.exec(toggleStrike)}
+                  title="Strikethrough"
+                >
                   <s>S</s>
                 </button>
               </div>
 
-
               <button
                 className="color-control"
                 type="button"
-                onClick={handleTextColor}
+                onClick={() => setShowColorPicker((v) => !v)}
               >
-                <span className="color-swatch" />
-                Color
+                <span
+                  className="color-swatch"
+                  style={{ background: textColor }}
+                />
+                {textColor.replace("#", "").toUpperCase()}
               </button>
 
               <button className="opacity-control" type="button">
                 100%
               </button>
+
+              {showColorPicker && (
+                <ColorPicker
+                  color={textColor}
+                  onChange={handleColorSelect}
+                  onClose={() => setShowColorPicker(false)}
+                />
+              )}
             </div>
           </section>
 
@@ -216,9 +355,15 @@ function Editor() {
             <h3>Position</h3>
             <div className="control-row">
               <div className="format-control">
-                <button type="button">☷</button>
-                <button type="button">↔</button>
-                <button type="button">☷</button>
+                <button type="button" onClick={() => handleMediaAlign("left")}>
+                  ⇤
+                </button>
+                <button type="button" onClick={() => handleMediaAlign("center")}>
+                  ↔
+                </button>
+                <button type="button" onClick={() => handleMediaAlign("right")}>
+                  ⇥
+                </button>
               </div>
               <div className="format-control">
                 <button type="button">↑</button>
@@ -232,12 +377,19 @@ function Editor() {
             <h3>Image</h3>
             <button
               className="upload-button"
-              onClick={handleInsertImage}
+              onClick={() => imageInputRef.current?.click()}
               type="button"
             >
               <span className="upload-icon">▧</span>
               Import
             </button>
+            <input
+              ref={imageInputRef}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={handleImageFile}
+            />
           </section>
 
           <section className="tool-section">
@@ -249,13 +401,20 @@ function Editor() {
             >
               + Video
             </button>
+            <input
+              ref={videoInputRef}
+              type="file"
+              accept="video/*"
+              hidden
+              onChange={handleVideoFile}
+            />
           </section>
 
           <section className="tool-section">
             <h3>3D Object</h3>
             <button
               className="upload-button object-button"
-              onClick={handleInsert3D}
+              onClick={() => setShow3dModal(true)}
               type="button"
             >
               <span className="upload-icon">◇</span>
@@ -278,7 +437,9 @@ function Editor() {
         )}
 
         <div className="document-scroll">
-          <div className="document-page">
+          <div
+            className={`document-page ${columns === 2 ? "two-columns" : ""}`}
+          >
             <div className="document-header">
               <div className="document-location">
                 <span>♟ Coimbatore</span>
@@ -287,88 +448,14 @@ function Editor() {
             </div>
 
             <div ref={editorElement} className="editor-area" />
-
-            <div className="page-number">1</div>
           </div>
-          {/* Page 2 */}
-          {/* <div className="document-page document-page-two">
-            <div className="page-two-content">
-              <div className="page-two-image">
-                <span>Video / Image</span>
-              </div>
 
-              <div className="page-two-text">
-                <h3>Architectural Brilliance</h3>
-                <p>
-                  The Brihadeeswarar Temple showcases the extraordinary
-                  architectural brilliance of the Chola dynasty. Its
-                  towering vimana, intricate sculptures and remarkable
-                  engineering reflect the advanced knowledge of ancient
-                  Tamil builders.
-                </p>
-              </div>
-
-              <div className="page-two-text">
-                <p>
-                  The temple's architecture combines artistic beauty
-                  with structural excellence, making it one of India's
-                  most remarkable monuments.
-                </p>
-
-                <h3>Cultural Significance and Legacy</h3>
-                <p>
-                  The temple continues to represent Tamil culture,
-                  devotion and the enduring legacy of the Chola Empire.
-                  Its traditions and architecture remain an important
-                  part of India's cultural heritage.
-                </p>
-              </div>
-            </div>
-
-            <div className="page-number">2</div>
-          </div> */}
-
-          {/* Page 3 */}
-          {/* <div className="document-page document-page-three">
-            <div className="page-three-content">
-              <div className="page-three-left">
-                <p>
-                  Over the centuries, the temple has survived invasions,
-                  natural calamities, and changing dynasties — yet it
-                  stands proudly, radiating the same divine power and
-                  majesty it held a millennium ago.
-                </p>
-
-                <h3>Conclusion</h3>
-
-                <p>
-                  The Thanjavur Periya Kovil is truly a masterpiece —
-                  an expression of devotion carved in stone. From its
-                  towering vimana to its intricate carvings, every
-                  element speaks of human excellence and divine
-                  inspiration.
-                </p>
-              </div>
-
-              <div className="page-three-right">
-                <h2>Did You Know?</h2>
-                <div className="page-three-image">Temple Image</div>
-                <p>
-                  Over 600 inscriptions on the temple walls record
-                  details about the Chola Empire's governance, temple
-                  staff, artists, and dancers.
-                </p>
-              </div>
-
-              <div className="page-three-bottom-image">
-                Temple Image
-              </div>
-            </div>
-
-            <div className="page-number">3</div>
-          </div> */}
           {!isPreview && (
-            <button className="add-page-button" type="button" disabled>
+            <button
+              className="add-page-button"
+              type="button"
+              onClick={handleAddPage}
+            >
               + Add Page
             </button>
           )}
@@ -393,25 +480,17 @@ function Editor() {
             ×
           </button>
 
-          <div className="page-thumbnail">
-            <span className="thumbnail-location">♟ Coimbatore · 20°C</span>
-            <h4>Thanjavur Periya Kovil</h4>
-            <p>Introduction and Historical Background</p>
-            <div className="thumbnail-image"></div>
-            <div className="thumbnail-lines" />
-            <div className="thumbnail-lines" />
-            <div className="thumbnail-lines short" />
-          </div>
-
-          <div className="page-thumbnail">
-            <span className="thumbnail-location">♟ Coimbatore · 20°C</span>
-            <h4>Thanjavur Periya Kovil</h4>
-            <p>Introduction and Historical Background</p>
-            <div className="thumbnail-image"></div>
-            <div className="thumbnail-lines" />
-            <div className="thumbnail-lines" />
-            <div className="thumbnail-lines short" />
-          </div>
+          {pages.map((page) => (
+            <div key={page.id} className="page-thumbnail">
+              <span className="thumbnail-location">
+                Page {page.pageNumber}
+              </span>
+              <div
+                className="thumbnail-live-html"
+                dangerouslySetInnerHTML={{ __html: page.html }}
+              />
+            </div>
+          ))}
         </aside>
       )}
 
@@ -420,6 +499,49 @@ function Editor() {
           <button type="button" onClick={() => setIsPreview(false)}>
             ↪ Exit preview
           </button>
+        </div>
+      )}
+
+      {show3dModal && (
+        <div className="modal-overlay">
+          <div className="modal-box">
+            <h3>Insert 3D Object</h3>
+            <label>
+              Name
+              <input
+                type="text"
+                value={modelName}
+                onChange={(e) => setModelName(e.target.value)}
+              />
+            </label>
+            <label>
+              Shape
+              <select
+                value={modelShape}
+                onChange={(e) => setModelShape(e.target.value as Model3DShape)}
+              >
+                <option value="cube">Cube</option>
+                <option value="pyramid">Pyramid</option>
+                <option value="octahedron">Octahedron</option>
+              </select>
+            </label>
+            <label>
+              Color
+              <input
+                type="color"
+                value={modelColor}
+                onChange={(e) => setModelColor(e.target.value)}
+              />
+            </label>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setShow3dModal(false)}>
+                Cancel
+              </button>
+              <button type="button" onClick={handleInsert3D}>
+                Insert
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
