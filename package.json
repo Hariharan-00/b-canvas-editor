@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "b-canvas": "file:../../b-canvas",
+    "b-canvas": "file:../b-canvas",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
